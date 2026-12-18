@@ -2,8 +2,11 @@
 declare(strict_types=1);
 
 use Bungalows\Base;
+use Bungalows\CalculateurAvantages;
+use Bungalows\Dates;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
@@ -89,6 +92,17 @@ Flight::route('POST /devis', function (): void {
             foreach ($prix as $nuit => $p) {
                 $detail[] = [$nuit, $p];
             }
+
+            $avantages = (new CalculateurAvantages($db))->calculer(
+                $nuits,
+                $prix,
+                Tarif::aUneNuitHauteSaison($nuits),
+                $saisie['adultes'],
+                $saisie['email'],
+                $jour,
+                $saisie['arrivee']
+            );
+            $lignes = array_merge($lignes, $avantages['lignes']);
         }
     }
 
