@@ -9,8 +9,8 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | 12:25 | 1 | Controle des dates,capacite , duree des nuits , nombre d adultes (R1, R3, R4) | `16b54e1` | Tous les tests ont passes  | oubli de la verification du nombre d' adultes  |
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 14:22 | 1  | R5 : verifier si une nuit est dans une saison | `c0cbd0b` |  | demande a l ia comment parser une date pour la comparer |
+| 2 | 14:25 | 1 | R6 : verifier si le jour est un weekend et calcul du prix nuit selon saison et weekend| | | demande a l ia de generer la fonction de calcul prix nuit |
 | 3 | | | | | | |
 
 ## Relectures croisées

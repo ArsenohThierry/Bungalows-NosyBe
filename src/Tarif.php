@@ -18,4 +18,15 @@ final class Tarif
         return 100;
     }
 
+    public static function estWeekEnd(string $nuit): bool
+    {
+        return in_array((int) Dates::lire($nuit)->format('N'), [5, 6], true);
+    }
+
+    public static function prixNuit(int $prixBase, string $nuit): int
+    {
+        $weekEnd = self::estWeekEnd($nuit) ? 120 : 100;
+        return intdiv($prixBase * self::saison($nuit) * $weekEnd + 5000, 10000);
+    }
+
 }
