@@ -27,14 +27,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
+| 1 | 4dfb9d1 | une arrivée le jour du départ reste possible. Rien à corriger. | -  |
+| 2 | 7f9cb00 | le devis et les remises sont faciles à comprendre. Rien à corriger. | - |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | 5f79f76 |
+| 2 | `niveau-2` | b7359b6 |
+| 3 | `niveau-3` | 5e7d0b4 |
