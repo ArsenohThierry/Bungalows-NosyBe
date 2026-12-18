@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 1 | 18-12-2026 12h40 | 1 | Disponibilité (R2) : détection des chevauchements réservations/fermetures et option d’ignorer une réservation | 9ae994c et 5f79f76| Arrivée le jour d’un départ : libre ; une nuit commune : occupé ; fermeture : occupé ; réservation annulée : ignorée | Vérifié en SQLite |
 | 2 | 18-12-2026 13h54 | 2 | Remises, taxe et acompte (R8 à R12), à partir des sorties de `Tarif` fournies par SEnoh | b7359b6 | Cas B, D, E et G ; arrivée exactement à 7 jours : acompte de 30 % arrondi au millier supérieur | Adapté à nuits, prixNuits et aUneNuitHauteSaison. Vérifié manuellement avec sqlite |
-| 3 | 18-12-2026 15h19 | 3 | Réservation sûre (R15) : nouvelle vérification et insertion sous BEGIN IMMEDIATE | c0a4836 | Réservation Vanille 8–15 février enregistrée une fois ; répétition refusée. php concurrence.php montre le doublon sans verrou et le refus avec verrou. | Les chemins succès, refus et exception ferment la transaction. La route /reserver reprend les règles du devis et enregistre l’acompte. |
+| 3 | 18-12-2026 15h19 | 3 | Réservation sûre (R15) : nouvelle vérification et insertion sous BEGIN IMMEDIATE | a321385 | Réservation Vanille 8–15 février enregistrée une fois ; répétition refusée. php concurrence.php montre le doublon sans verrou et le refus avec verrou. | Les chemins succès, refus et exception ferment la transaction. La route /reserver reprend les règles du devis et enregistre l’acompte. |
 
 ## Relectures croisées
 
