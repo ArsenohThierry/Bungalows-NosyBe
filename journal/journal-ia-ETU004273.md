@@ -1,7 +1,7 @@
 # Journal d'usage de l'IA individuel
 
 **Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Numéro étudiant :** ETU004273
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Règle
@@ -18,9 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 12h10 | claude ai | corriger la requete pour la fonction compterConflits | gardee | | jeu d'essai |   |
-| 2 | | | | | | | |
+| 1 | 12h10 | Claude AI | Corriger la requête de la fonction `compterConflits` | Gardée | — | Jeu d’essai R2 |  |
+| 2 | 13h54 | Claude AI - Codex | correction de la fonction calculer pour le calcul d'avantages - adapter CalculateurAvantages a Tarif.php - les requetes pour les verifications manuels dans sqlite - CalculateurAvantagesTest.php | gardée et adaptée à la signature fournie par Senoh | CalculateurAvantages reçoit les nuits, le tableau date-prix et le booléen haute saison calculé par Tarif | Cas B, D, E, G et seuil exact de 7 jours vérifiés manuellement avec SQLite | |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
