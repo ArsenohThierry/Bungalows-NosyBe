@@ -8,6 +8,7 @@ use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Tarif;
 use Bungalows\ReservationSecurisee;
+use Bungalows\Annulation;
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
@@ -163,6 +164,25 @@ Flight::route('POST /reserver', function (): void {
     ]);
 });
 
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $db = Base::ouvrir();
+    $jour = jourDuFormulaire();
+    $res = Annulation::annuler($db, (int) $id, $jour);
+
+    if ($res['erreurs'] !== []) {
+        page(['message' => ['type' => 'erreur', 'texte' => implode(' ', $res['erreurs'])]]);
+        return;
+    }
+    page([
+        'message' => ['type' => 'ok', 'texte' => "Réservation n°$id annulée."],
+        'resultat' => ['lignes' => [
+            ['Pénalité (' . $res['pourcentage'] . ' % du net)', $res['penalite']],
+            ['Remboursement', $res['remboursement']],
+            ['Reste dû', $res['reste_du']],
+        ], 'reservable' => false],
+    ]);
+});
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
