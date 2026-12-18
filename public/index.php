@@ -1,14 +1,13 @@
 <?php
 declare(strict_types=1);
 
+use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
-use Bungalows\Base;
-use Bungalows\Disponibilite;
 
 Flight::set('flight.log_errors', true);
 Flight::set('flight.handle_errors', true);

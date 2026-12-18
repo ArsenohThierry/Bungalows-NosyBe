@@ -14,7 +14,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 | 12h | Claude : Sonnet 5.5 | commande curl pour verifier tous ces fonctions | gardee | ajoute des fonctions de verif date dans Validation.php | Tous les tests ont passes | `` |
+| 0 | 12h | Claude : Sonnet 5.5 | commande curl pour verifier tous ces fonctions | gardee | ajoute des fonctions de verif date dans Validation.php | Tous les tests ont passes | `16b54e1` |
 | 1 | | | | | | | |
 | 2 | | | | | | | |
 | 3 | | | | | | | |

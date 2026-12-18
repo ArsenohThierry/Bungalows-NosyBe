@@ -8,7 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 12:25 | 1 | Controle des dates,capacite , duree des nuits , nombre d adultes (R1, R3, R4) | `` | Tous les tests ont passes  | oubli de la verification du nombre d' adultes  |
+| 0 | 12:25 | 1 | Controle des dates,capacite , duree des nuits , nombre d adultes (R1, R3, R4) | `16b54e1` | Tous les tests ont passes  | oubli de la verification du nombre d' adultes  |
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
