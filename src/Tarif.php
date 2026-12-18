@@ -29,4 +29,33 @@ final class Tarif
         return intdiv($prixBase * self::saison($nuit) * $weekEnd + 5000, 10000);
     }
 
+    public static function prixNuits(int $prixBase, array $nuits): array
+    {
+        $prix = [];
+        foreach ($nuits as $nuit) {
+            $prix[$nuit] = self::prixNuit($prixBase, $nuit);
+        }
+        return $prix;
+    }
+
+    public static function aUneNuitHauteSaison(array $nuits): bool
+    {
+        foreach ($nuits as $nuit) {
+            if (self::saison($nuit) === 150) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static function sejourMinimal(array $nuits): int
+    {
+        foreach ($nuits as $nuit) {
+            $md = substr($nuit, 5);
+            if ($md >= '12-24' || $md === '01-01') {
+                return 5;
+            }
+        }
+        return self::aUneNuitHauteSaison($nuits) ? 3 : 1;
+    }
 }

@@ -10,8 +10,8 @@
 |---|---|---|---|---|---|---|
 | 0 | 12:25 | 1 | Controle des dates,capacite , duree des nuits , nombre d adultes (R1, R3, R4) | `16b54e1` | Tous les tests ont passes  | oubli de la verification du nombre d' adultes  |
 | 1 | 14:22 | 1  | R5 : verifier si une nuit est dans une saison | `c0cbd0b` |  | demande a l ia comment parser une date pour la comparer |
-| 2 | 14:25 | 1 | R6 : verifier si le jour est un weekend et calcul du prix nuit selon saison et weekend| | | demande a l ia de generer la fonction de calcul prix nuit |
-| 3 | | | | | | |
+| 2 | 14:25 | 1 | R6 : verifier si le jour est un weekend et calcul du prix nuit selon saison et weekend| `49bbfef`  |  | demande a l ia de generer la fonction de calcul prix nuit |
+| 3 | 14:30 | 1 | Prix de tous les nuits, verification si une nuit parmi un tableau a une haute saison et fonction pour sejour minimal R7 | `` |  |  |
 
 ## Relectures croisées
 
