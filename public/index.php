@@ -8,6 +8,7 @@ use Bungalows\Disponibilite;
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.log_errors', true);
 Flight::set('flight.handle_errors', true);
@@ -15,13 +16,6 @@ Flight::set('flight.debug', true);
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les reafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libelle, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -35,7 +29,6 @@ function page(array $extra = []): void
     ]);
 }
 
-/** Lit les champs du formulaire de demande de sejour. */
 function demande(): array
 {
     $d = Flight::request()->data;

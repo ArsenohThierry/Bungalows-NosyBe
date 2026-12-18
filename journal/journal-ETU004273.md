@@ -1,7 +1,7 @@
 # Journal de bord individuel
 
 **Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Numéro étudiant :** ETU004273
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Mode d'emploi
@@ -17,8 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18-12-2026 12h40 | 1 | Disponibilité (R2) : détection des chevauchements réservations/fermetures et option d’ignorer une réservation | 9ae994c | Arrivée le jour d’un départ : libre ; une nuit commune : occupé ; fermeture : occupé ; réservation annulée : ignorée | Vérifié en SQLite |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
