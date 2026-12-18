@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 1 | 12h10 | Claude AI | Corriger la requête de la fonction `compterConflits` | Gardée | — | Jeu d’essai R2 | 9ae994c et 5f79f76 |
 | 2 | 13h54 | Claude AI - Codex | correction de la fonction calculer pour le calcul d'avantages - adapter CalculateurAvantages a Tarif.php - les requetes pour les verifications manuels dans sqlite - CalculateurAvantagesTest.php | gardée et adaptée à la signature fournie par Senoh | CalculateurAvantages reçoit les nuits, le tableau date-prix et le booléen haute saison calculé par Tarif | Cas B, D, E, G et seuil exact de 7 jours vérifiés manuellement avec SQLite | b7359b6 |
-| 3 | | | | | | | |
+| 3 | 15h19 | Claude AI - Codex | Correction fonction reserver - ReservationSecuriseeTest.php  | Gardee  | - | Réservation suivie d’un doublon refusé ; `php concurrence.php` : sans verrou deux insertions passent, avec verrou la seconde est refusée |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
