@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
+**Nom et prénom :** TONDRA Hanaa
 **Numéro étudiant :** ETU004273
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :** RATANDRA Thierry Arsenoh (ETU004031)
 
 ## Règle
 
