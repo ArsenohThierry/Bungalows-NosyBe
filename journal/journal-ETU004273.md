@@ -1,7 +1,7 @@
 # Journal de bord individuel
 
 **Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Numéro étudiant :** ETU004273
 **Binôme avec :** NOM Prénom (ETU0000)
 
 ## Mode d'emploi
@@ -17,8 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18-12-2026 12h40 | 1 | disponibilité (R2) et intégration du contrôle de demande (R1, R3, R4) | | jeux d'essai indique dans tp-journal.md rehetra | vérifié en sqlite |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
