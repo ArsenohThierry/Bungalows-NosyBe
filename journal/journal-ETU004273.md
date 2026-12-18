@@ -17,8 +17,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18-12-2026 12h40 | 1 | Disponibilité (R2) : détection des chevauchements réservations/fermetures et option d’ignorer une réservation | 9ae994c | Arrivée le jour d’un départ : libre ; une nuit commune : occupé ; fermeture : occupé ; réservation annulée : ignorée | Vérifié en SQLite |
-| 2 | 18-12-2026 13h54 | 2 | Remises, taxe et acompte (R8 à R12), à partir des sorties de `Tarif` fournies par SEnoh | — (pas de commit, comme demandé) | Cas B, D, E et G ; arrivée exactement à 7 jours : acompte de 30 % arrondi au millier supérieur | Adapté à nuits, prixNuits et aUneNuitHauteSaison. Vérifié manuellement avec sqlite |
+| 1 | 18-12-2026 12h40 | 1 | Disponibilité (R2) : détection des chevauchements réservations/fermetures et option d’ignorer une réservation | 9ae994c et 5f79f76| Arrivée le jour d’un départ : libre ; une nuit commune : occupé ; fermeture : occupé ; réservation annulée : ignorée | Vérifié en SQLite |
+| 2 | 18-12-2026 13h54 | 2 | Remises, taxe et acompte (R8 à R12), à partir des sorties de `Tarif` fournies par SEnoh | b7359b6 | Cas B, D, E et G ; arrivée exactement à 7 jours : acompte de 30 % arrondi au millier supérieur | Adapté à nuits, prixNuits et aUneNuitHauteSaison. Vérifié manuellement avec sqlite |
 | 3 | | | | | | |
 
 ## Relectures croisées
