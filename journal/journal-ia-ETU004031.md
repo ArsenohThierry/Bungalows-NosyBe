@@ -18,7 +18,7 @@ L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans c
 | 1 | 14h15 | Claude : Sonnet 5.5 | comment parser une date pour la comparer (en ne gardant que les mois et jours) | gardee | aucune |  | `c0cbd0b` |
 | 2 | 14:22 | Claaude : Sonnet 5.5  | Genere moi la fonction pour calculer le prix nuit  | gardee | aucun , juste demandee pourquoi utiliser self:: |  | |
 | 3 | 14:30 | Claude : Sonnet 5.5 | Genere moi la route dans index.php correspondant a ces fonctions | gardee | aucun |  | `8c30a0c` |
-| 4 | 15:50 | Claude : Sonnet 5.5 | Genere moi la fonction qui fait les requetes en base pour l annulation , selon ces fonctions de calculs | gardee | aucun |  | `` |
+| 4 | 15:50 | Claude : Sonnet 5.5 | Genere moi la fonction qui fait les requetes en base pour l annulation , selon ces fonctions de calculs | gardee | aucun |  | `bb5af5f ` |
 
 ## Bilan personnel (trois à cinq lignes)
 
