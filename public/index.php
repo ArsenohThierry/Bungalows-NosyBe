@@ -6,17 +6,9 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
-use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-/**
- * Affiche la page. Variables transmises à la vue (toutes facultatives) :
- *   saisie    : tableau des champs du formulaire, pour les réafficher
- *   resultat  : ['erreurs' => [textes], 'lignes' => [[libellé, valeur], ...],
- *                'detail' => [[nuit, prix], ...], 'reservable' => true|false]
- *   message   : ['type' => 'ok' | 'erreur', 'texte' => '...']
- */
 function page(array $extra = []): void
 {
     $db = Base::ouvrir();
@@ -30,7 +22,6 @@ function page(array $extra = []): void
     ]);
 }
 
-/** Lit les champs du formulaire de demande de séjour. */
 function demande(): array
 {
     $d = Flight::request()->data;
@@ -58,7 +49,7 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $jour = jourDuFormulaire();
     $db = Base::ouvrir();
-    $bungalowStmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+    $bungalowStmt = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
     $bungalowStmt->execute(['id' => $saisie['id_bungalow']]);
     $bungalow = $bungalowStmt->fetch();
 
@@ -71,12 +62,10 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    $erreurs = ValidationDemande::erreurs($saisie, $jour, (int) $bungalow['capacite']);
-    if ($erreurs === []) {
-        $disponibilite = new Disponibilite($db);
-        if (!$disponibilite->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
-            $erreurs[] = 'Le bungalow est indisponible pendant cette période.';
-        }
+    $disponibilite = new Disponibilite($db);
+    $erreurs = [];
+    if (!$disponibilite->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+        $erreurs[] = 'Le bungalow est indisponible pendant cette période.';
     }
 
     $resultat = $erreurs === []

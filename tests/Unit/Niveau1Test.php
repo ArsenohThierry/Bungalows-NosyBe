@@ -5,7 +5,6 @@ namespace Tests\Unit;
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
-use Bungalows\ValidationDemande;
 use PHPUnit\Framework\TestCase;
 
 final class Niveau1Test extends TestCase
@@ -25,29 +24,4 @@ final class Niveau1Test extends TestCase
         self::assertFalse($disponibilite->estLibre(1, '2027-02-04', '2027-02-06'));
     }
 
-    public function testValidationCumuleLesRefusSaufDatesInvalides(): void
-    {
-        $demande = [
-            'arrivee' => '2026-12-10', 'depart' => '2027-02-01',
-            'adultes' => 0, 'enfants' => 5,
-        ];
-        $erreurs = ValidationDemande::erreurs($demande, '2026-12-18', 2);
-
-        self::assertCount(4, $erreurs);
-        self::assertSame(
-            ['Les dates saisies sont invalides.'],
-            ValidationDemande::erreurs([
-                'arrivee' => '2027-02-30', 'depart' => '2027-03-04',
-                'adultes' => 0, 'enfants' => 5,
-            ], '2026-12-18', 2)
-        );
-    }
-
-    public function testValidationAccepteDeuxEnfantsPourUnePlace(): void
-    {
-        self::assertSame([], ValidationDemande::erreurs([
-            'arrivee' => '2027-02-10', 'depart' => '2027-02-13',
-            'adultes' => 2, 'enfants' => 4,
-        ], '2026-12-18', 4));
-    }
 }

@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 1 | 18-12-2026 12h40 | 1 | disponibilité (R2) et intégration du contrôle de demande (R1, R3, R4) | | jeux d'essai indique dans tp-journal.md rehetra | vérifié en sqlite |
+| 1 | 18-12-2026 12h40 | 1 | Disponibilité (R2) : détection des chevauchements réservations/fermetures et option d’ignorer une réservation | 9ae994c | Arrivée le jour d’un départ : libre ; une nuit commune : occupé ; fermeture : occupé ; réservation annulée : ignorée | Vérifié en SQLite |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
