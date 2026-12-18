@@ -18,8 +18,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 12h10 | Claude AI | Corriger la requête de la fonction `compterConflits` | Gardée | — | Jeu d’essai R2 |  |
-| 2 | 13h54 | Claude AI - Codex | correction de la fonction calculer pour le calcul d'avantages - adapter CalculateurAvantages a Tarif.php - les requetes pour les verifications manuels dans sqlite - CalculateurAvantagesTest.php | gardée et adaptée à la signature fournie par Senoh | CalculateurAvantages reçoit les nuits, le tableau date-prix et le booléen haute saison calculé par Tarif | Cas B, D, E, G et seuil exact de 7 jours vérifiés manuellement avec SQLite | |
+| 1 | 12h10 | Claude AI | Corriger la requête de la fonction `compterConflits` | Gardée | — | Jeu d’essai R2 | 9ae994c et 5f79f76 |
+| 2 | 13h54 | Claude AI - Codex | correction de la fonction calculer pour le calcul d'avantages - adapter CalculateurAvantages a Tarif.php - les requetes pour les verifications manuels dans sqlite - CalculateurAvantagesTest.php | gardée et adaptée à la signature fournie par Senoh | CalculateurAvantages reçoit les nuits, le tableau date-prix et le booléen haute saison calculé par Tarif | Cas B, D, E, G et seuil exact de 7 jours vérifiés manuellement avec SQLite | b7359b6 |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
