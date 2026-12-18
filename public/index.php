@@ -7,6 +7,7 @@ use Bungalows\Dates;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Tarif;
+use Bungalows\ReservationSecurisee;
 
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
@@ -107,9 +108,59 @@ Flight::route('POST /devis', function (): void {
     }
 
     $resultat = $erreurs === []
-        ? ['lignes' => $lignes, 'detail' => $detail, 'reservable' => false]
+        ? ['lignes' => $lignes, 'detail' => $detail, 'reservable' => true]
         : ['erreurs' => $erreurs, 'reservable' => false];
     page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => $resultat]);
+});
+
+Flight::route('POST /reserver', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    try {
+        $reservation = (new ReservationSecurisee(Base::ouvrir()))->reserver($saisie, $jour);
+    } catch (Throwable $exception) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => ['Une erreur empêche l’enregistrement de la réservation.'], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    if ($reservation['erreurs'] !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $reservation['erreurs'], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    if ($reservation['devis'] === null || $reservation['id'] === null) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => ['La réservation n’a pas pu être confirmée.'], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $devis = $reservation['devis'];
+    $lignes = [
+        ['Nombre de nuits', (string) $devis['nombre_nuits']],
+        ['Sous-total', $devis['sous_total']],
+    ];
+    $lignes = array_merge($lignes, $devis['lignes']);
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Réservation n°' . $reservation['id'] . ' confirmée. L’acompte a été enregistré comme versé.',
+        ],
+        'resultat' => ['lignes' => $lignes, 'detail' => $reservation['detail'], 'reservable' => false],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
