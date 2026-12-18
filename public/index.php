@@ -65,14 +65,35 @@ Flight::route('POST /devis', function (): void {
     $st->execute(['id' => $saisie['id_bungalow']]);
     $bungalow = $st->fetch() ?: null;
 
-    // Niveau 1 : validation (R1, R3, R4), puis disponibilité (R2) si la demande est valide
+    // Niveau 1 : validation (R1, R3, R4)
     $erreurs = Validation::verifier($saisie, $bungalow, $jour);
-    if ($erreurs === [] && !(new Disponibilite($db))->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
-        $erreurs[] = 'Le bungalow est indisponible pendant cette période.';
+    $lignes = [];
+    $detail = [];
+
+    // Si la demande est valide : séjour minimal (R7) et disponibilité (R2), les deux refus peuvent s'afficher ensemble
+    if ($erreurs === []) {
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $minimum = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $minimum) {
+            $erreurs[] = "Séjour minimal non atteint : $minimum nuits minimum pour ces dates.";
+        }
+        if (!(new Disponibilite($db))->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+            $erreurs[] = 'Le bungalow est indisponible pendant cette période.';
+        }
+
+        // Devis (partie A : nuits et sous-total ; B ajoute remise, net, taxe, total, acompte)
+        if ($erreurs === []) {
+            $prix = Tarif::prixNuits((int) $bungalow['prix_base'], $nuits);
+            $lignes[] = ['Nombre de nuits', (string) count($nuits)];
+            $lignes[] = ['Sous-total', array_sum($prix)];
+            foreach ($prix as $nuit => $p) {
+                $detail[] = [$nuit, $p];
+            }
+        }
     }
 
     $resultat = $erreurs === []
-        ? ['lignes' => [['Demande', 'demande acceptable']], 'reservable' => false]
+        ? ['lignes' => $lignes, 'detail' => $detail, 'reservable' => false]
         : ['erreurs' => $erreurs, 'reservable' => false];
     page(['saisie' => $saisie, 'jour' => $jour, 'resultat' => $resultat]);
 });
